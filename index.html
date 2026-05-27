@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>塔罗占卜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <!-- 主容器 -->
+  <div id="app">
+
+    <!-- ===== 首页 ===== -->
+    <div id="home-screen" class="screen active">
+      <div class="home-content">
+        <h1 class="main-title">塔罗占卜</h1>
+        <p class="subtitle">凝视命运的镜像，倾听内心的声音</p>
+        <div class="spread-select">
+          <button class="spread-btn" data-spread="single">
+            <span class="spread-icon">✦</span>
+            <span class="spread-name">单张占卜</span>
+            <span class="spread-desc">快速问答，一张牌为你指引方向</span>
+          </button>
+          <button class="spread-btn" data-spread="three">
+            <span class="spread-icon">✦ ✦ ✦</span>
+            <span class="spread-name">三张牌阵</span>
+            <span class="spread-desc">过去 · 现在 · 未来</span>
+          </button>
+          <button class="spread-btn" data-spread="celtic">
+            <span class="spread-icon">✧</span>
+            <span class="spread-name">凯尔特十字</span>
+            <span class="spread-desc">十张牌深度解读，全面揭示命运的脉络</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 选牌页 ===== -->
+    <div id="select-screen" class="screen">
+      <div class="select-header">
+        <button class="back-btn" id="btn-back-home">&larr; 返回</button>
+        <h2 class="select-title" id="spread-title">选择你的牌</h2>
+        <span class="select-hint">用心感受，点击一张牌</span>
+      </div>
+      <div class="cards-container" id="cards-container">
+        <!-- 动态生成 -->
+      </div>
+      <div class="select-footer">
+        <button class="action-btn" id="btn-shuffle">🔄 重新洗牌</button>
+        <button class="action-btn primary" id="btn-reveal" disabled>🔮 揭示命运</button>
+      </div>
+    </div>
+
+    <!-- ===== 解读页 ===== -->
+    <div id="reading-screen" class="screen">
+      <div class="reading-header">
+        <button class="back-btn" id="btn-new-reading">← 新的占卜</button>
+        <h2 class="reading-title">命运解读</h2>
+      </div>
+      <div class="reading-cards" id="reading-cards">
+        <!-- 动态生成 -->
+      </div>
+      <div class="reading-footer">
+        <button class="action-btn" id="btn-back-select">← 重新选牌</button>
+        <button class="action-btn primary" id="btn-share">📋 复制解读</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="tarot-data.js"></script>
+  <script src="card-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

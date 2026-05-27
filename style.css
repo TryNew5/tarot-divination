@@ -1,0 +1,501 @@
+/* ===== 全局 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: #0a0a1a;
+  --bg-card: #1a1028;
+  --purple: #7b4fbf;
+  --purple-light: #a78bfa;
+  --purple-dark: #4c2a8a;
+  --gold: #d4a853;
+  --gold-light: #f0d78c;
+  --gold-dark: #a07828;
+  --text: #e0d6f0;
+  --text-dim: #8a7e9a;
+  --card-width: 130px;
+  --card-height: 210px;
+}
+
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+  user-select: none;
+}
+
+/* ===== 星空背景 ===== */
+#stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== 主容器 ===== */
+#app {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+.screen.active {
+  display: flex;
+}
+
+/* ===== 首页 ===== */
+.home-content {
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes cardReveal {
+  from { transform: rotateY(180deg); }
+  to   { transform: rotateY(0deg); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(123, 79, 191, 0.3); }
+  50%      { box-shadow: 0 0 40px rgba(123, 79, 191, 0.6); }
+}
+
+.main-title {
+  font-size: 4rem;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-shadow: 0 0 60px rgba(212, 168, 83, 0.5), 0 0 120px rgba(123, 79, 191, 0.3);
+  margin-bottom: 12px;
+}
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  margin-bottom: 60px;
+  font-weight: 300;
+}
+
+.spread-select {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.spread-btn {
+  width: 220px;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, rgba(123, 79, 191, 0.08), rgba(26, 16, 40, 0.8));
+  border: 1px solid rgba(123, 79, 191, 0.25);
+  border-radius: 16px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.spread-btn:hover {
+  background: linear-gradient(135deg, rgba(123, 79, 191, 0.2), rgba(26, 16, 40, 0.9));
+  border-color: var(--purple-light);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(123, 79, 191, 0.25);
+}
+.spread-btn:active {
+  transform: scale(0.97);
+}
+.spread-icon {
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+.spread-name {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.spread-desc {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+/* ===== 返回按钮 ===== */
+.back-btn {
+  background: none;
+  border: 1px solid rgba(123, 79, 191, 0.25);
+  color: var(--text-dim);
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+.back-btn:hover {
+  border-color: var(--purple-light);
+  color: var(--text);
+  box-shadow: 0 0 20px rgba(123, 79, 191, 0.2);
+}
+
+/* ===== 选牌页 ===== */
+#select-screen.active {
+  display: flex;
+  padding: 24px;
+}
+
+.select-header {
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.select-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+.select-hint {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.cards-container {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  overflow-y: auto;
+  max-width: 1100px;
+  align-content: center;
+}
+
+/* ===== 塔罗牌 ===== */
+.tarot-card {
+  width: var(--card-width);
+  height: var(--card-height);
+  perspective: 600px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+.tarot-card:hover {
+  transform: translateY(-8px);
+}
+.tarot-card.selected {
+  transform: translateY(-12px);
+}
+.tarot-card.selected .card-inner {
+  box-shadow: 0 0 30px rgba(212, 168, 83, 0.6), 0 0 60px rgba(123, 79, 191, 0.4);
+  border-color: var(--gold);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+/* 牌背 */
+.card-back {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a1040, #2d1460, #1a1040);
+  border: 2px solid var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(212, 168, 83, 0.3);
+}
+.card-back::after {
+  content: '★';
+  font-size: 2.5rem;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(212, 168, 83, 0.6);
+}
+/* 金色装饰线 */
+.card-back .deco-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+  height: 1px;
+  width: 80%;
+  top: 50%;
+}
+.card-back .deco-line:nth-child(2) {
+  top: 35%;
+  width: 60%;
+}
+.card-back .deco-line:nth-child(3) {
+  top: 65%;
+  width: 60%;
+}
+
+/* 牌面 */
+.card-front {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1c1038, #261848, #1c1038);
+  border: 2px solid var(--purple-light);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  position: relative;
+  overflow: hidden;
+  animation: cardReveal 0.5s ease;
+}
+.card-front.reversed {
+  transform: rotate(180deg);
+}
+
+.card-symbol {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  text-align: center;
+  position: relative;
+}
+.card-symbol svg {
+  width: 80px;
+  height: 80px;
+}
+
+.card-name {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  padding-top: 4px;
+}
+.card-name-en {
+  text-align: center;
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+/* 逆位标记 */
+.reversed-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(180, 60, 60, 0.8);
+  color: #fcc;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* ===== 选牌页底部 ===== */
+.select-footer {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0 24px;
+}
+
+.action-btn {
+  padding: 12px 32px;
+  border-radius: 25px;
+  border: 1px solid var(--purple);
+  background: rgba(123, 79, 191, 0.1);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.3s;
+}
+.action-btn:hover:not(:disabled) {
+  background: rgba(123, 79, 191, 0.25);
+  border-color: var(--purple-light);
+  box-shadow: 0 0 25px rgba(123, 79, 191, 0.3);
+}
+.action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+  border-color: var(--purple-light);
+  color: #fff;
+  font-weight: 500;
+}
+.action-btn.primary:hover:not(:disabled) {
+  box-shadow: 0 0 35px rgba(123, 79, 191, 0.5);
+  animation: pulse 2s infinite;
+}
+
+/* ===== 解读页 ===== */
+#reading-screen.active {
+  display: flex;
+  padding: 20px;
+}
+
+.reading-header {
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.reading-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+}
+
+.reading-cards {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 10px 20px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-height: 0;
+}
+
+.reading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+  max-width: 240px;
+  flex-shrink: 0;
+}
+
+.reading-position {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.reading-card .tarot-card {
+  cursor: default;
+  pointer-events: none;
+}
+.reading-card .tarot-card:hover {
+  transform: none;
+}
+
+.reading-meaning {
+  text-align: center;
+  padding: 10px;
+}
+
+.reading-meaning .meaning-type {
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.reading-meaning .meaning-type.upright {
+  color: var(--gold-light);
+}
+.reading-meaning .meaning-type.reversed {
+  color: #e08080;
+}
+
+.reading-meaning .meaning-text {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* 凯尔特十字：十张牌紧凑布局 */
+.reading-cards[data-spread="celtic"] {
+  gap: 12px;
+}
+.reading-cards[data-spread="celtic"] .reading-card {
+  min-width: 150px;
+  max-width: 180px;
+}
+.reading-cards[data-spread="celtic"] .tarot-card {
+  --card-width: 100px;
+  --card-height: 162px;
+}
+.reading-cards[data-spread="celtic"] .card-front {
+  padding: 8px 5px;
+}
+.reading-cards[data-spread="celtic"] .card-symbol {
+  font-size: 2rem;
+}
+.reading-cards[data-spread="celtic"] .card-name {
+  font-size: 0.65rem;
+}
+.reading-cards[data-spread="celtic"] .reading-meaning .meaning-text {
+  max-height: 60px;
+  font-size: 0.7rem;
+}
+
+.reading-footer {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0 20px;
+}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--purple-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple);
+}
